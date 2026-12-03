@@ -265,6 +265,28 @@ Don't enable options like _Auto Minify_ for HTML code. It will remove comments f
    - **`output_location`**: `docs/.vitepress/dist`
    - **`app_build_command`**: `npm run docs:build`
 
+### bunny.net {#bunnynet}
+
+You can deploy your VitePress site to [bunny.net](https://bunny.net) with the [Bunny CLI](https://bunny.net/docs/cli/installation). Set the build command and output directory in `bunny.jsonc` at your project root:
+
+```jsonc [bunny.jsonc]
+{
+  "sites": {
+    "build": "npm run docs:build",
+    "dir": "docs/.vitepress/dist"
+  }
+}
+```
+
+Then create the site and deploy it:
+
+```sh
+bunny sites create my-docs
+bunny sites deploy --build
+```
+
+The site is served from Bunny Storage through a Bunny CDN Pull Zone. Leave [`cleanUrls`](../reference/site-config#cleanurls) off, since links to `/about` won't resolve to `about.html`. See the [bunny.net VitePress guide](https://bunny.net/docs/storage/static-site-hosting/vitepress) for deploying from the dashboard, custom domains, and GitHub Actions.
+
 ### CloudRay
 
 You can deploy your VitePress project with [CloudRay](https://cloudray.io/) by following these [instructions](https://cloudray.io/articles/how-to-deploy-vitepress-site).
